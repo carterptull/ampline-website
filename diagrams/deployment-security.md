@@ -130,4 +130,4 @@ the header value. The outbound links are navigations the visitor chooses, not re
 page makes.
 
 ---
-_Last verified: 2026-11-10 · site 1.0.1_
+_Last verified: 2026-12-23 · site 1.0.2_

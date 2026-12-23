@@ -5,6 +5,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-23
+
+The demos now show the Sonnet 5.6 and Opus 5.6 models, and the site renders ampline-claude 1.0.2.
+
+### Changed
+- The demo Sonnet and Opus models are Sonnet 5.6 and Opus 5.6 (they were 5.5) in the hero cycle, tour, playground model list, install demo and social card.
+- `ampline-claude` pinned at 1.0.2 (a docs and tests release; the renderer did not change).
+
+### Added
+- `/.well-known/security.txt` with the private reporting contacts, and a test that fails once it has expired.
+
 ## [1.0.1] - 2026-11-10
 
 The demos now show the Fable 5.2 model, and the site renders ampline-claude 1.0.1.
