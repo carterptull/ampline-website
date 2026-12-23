@@ -228,7 +228,7 @@ considered instead. Reversing any of them is cheap unless noted.
 2. `#siteVersion` reads `v<version>` in `site/index.html` and `site/404.html`, and `#ampVersion` matches the pin.
 3. `CHANGELOG.md` turns `[Unreleased]` into `## [<version>] - <date>`, with a fresh empty `[Unreleased]` above it.
 4. Every footer in `diagrams/` is restamped to `site <version>` and the date, even where the content did not change (`diagrams/README.md`).
-5. `site/og.png` is re-rendered if the statusline output changed.
+5. `site/og.png` is re-rendered if the statusline output changed, and `Expires` in `site/.well-known/security.txt` is moved to just under a year ahead (`test/seo-files.test.mjs` fails once it passes).
 6. `npm test` and `npm run sync:check` pass. `test/html-contract.test.mjs` ties the package version, both footers and the top CHANGELOG heading together; `test/smoke.test.mjs` pins the exact-pin format; `test/sync.test.mjs` ties `VERSION` to the installed package.
 
 **Why:** The two numbers mean different things. A visitor who sees "v1.0.0" and "ampline-claude 1.0.0" side by side could read them as one, so the pin has its own label and the policy says they move independently. The pin is exact because the generated runtime is a byte copy of one specific release: a range could install different source than the committed `factories.generated.js`, and `sync:check` would then fail for no reason in the site's own code. The checklist is written down because the steps are spread across several places, and some of them (the diagram stamps, `og.png`) are not enforced by any test.

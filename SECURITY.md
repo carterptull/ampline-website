@@ -16,6 +16,8 @@ Examples: a gap in the headers or Content-Security-Policy, a demo that renders u
 
 <https://github.com/carterptull/ampline-website/security/advisories/new>
 
+The same contacts are published at <https://ampline.js.org/.well-known/security.txt>.
+
 ## The site's security posture
 
 - **Zero third-party requests.** No CDN, web fonts, analytics or embeds. Everything the browser loads comes from the site's own origin, and every outbound link is a plain `<a>`.

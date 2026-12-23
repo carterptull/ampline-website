@@ -74,7 +74,7 @@ test('renders 7 segment cards plus a wide subagent card, in order', () => {
 test('each card sample is exactly what the real renderer prints for that single segment', () => {
   const { mount } = run();
   const texts = mount.children.map((c) => byClass(c, 's')[0].textContent);
-  assert.match(texts[0], /^Opus 5\.5 · xhigh$/);
+  assert.match(texts[0], /^Opus 5\.6 · xhigh$/);
   assert.equal(texts[1], 'C63 █████░░░');
   // 1.0.0 draws a ┃ pace marker where the window's elapsed share falls: 55.5% of 5h and 54.8% of 7d, both cell 4.
   assert.match(texts[2], /^H24 ██░░┃░░░ ↺ 2h1\dm │ W41 ███░┃░░░ ↺ 3d4h$/);

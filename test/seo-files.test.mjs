@@ -9,6 +9,17 @@ test('robots.txt allows the site, hides the OG card source page (with and withou
   assert.deepEqual(lines, ['User-agent: *', 'Allow: /', 'Disallow: /og-card.html', 'Disallow: /og-card', 'Sitemap: https://ampline.js.org/sitemap.xml']);
 });
 
+test('security.txt has the RFC 9116 fields, points at private reporting and has not expired', () => {
+  const text = read('.well-known/security.txt');
+  const field = (name) => [...text.matchAll(new RegExp(`^${name}: (.+)$`, 'gm'))].map((m) => m[1].trim());
+  assert.deepEqual(field('Contact'), ['ampline-website', 'ampline-claude'].map((r) => `https://github.com/carterptull/${r}/security/advisories/new`));
+  assert.deepEqual(field('Canonical'), ['https://ampline.js.org/.well-known/security.txt']);
+  assert.equal(field('Expires').length, 1);
+  const left = Date.parse(field('Expires')[0]) - Date.now();
+  assert.ok(left > 0, 'security.txt has expired: set a new date less than a year ahead');
+  assert.ok(left < 366 * 86400e3, 'security.txt Expires is more than a year ahead');
+});
+
 test('sitemap.xml lists exactly the home page', () => {
   assert.deepEqual(read('sitemap.xml').match(/<loc>[^<]*<\/loc>/g), ['<loc>https://ampline.js.org/</loc>']);
 });

@@ -88,5 +88,7 @@ test('each demo model renders with its own name and its family color', () => {
     const wheel = amp.colors.WHEEL[wheelIndex(fam, 'high')];
     assert.ok(out.includes(`\u001b[38;2;${wheel.join(';')}m`), `${name} uses the ${fam} wheel color`);
   }
+  assert.equal(MODEL_NAMES.sonnet.name, 'Sonnet 5.6');
+  assert.equal(MODEL_NAMES.opus.name, 'Opus 5.6');
   assert.equal(MODEL_NAMES.fable.name, 'Fable 5.2');
 });

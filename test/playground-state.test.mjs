@@ -19,7 +19,7 @@ test('narrow config: model+context on line 1, H/W bars on line 2', () => {
   amp.setConfig(configFor({ ...base, segments: { git: false, cost: false, pr: false, task: false } }, true));
   const lines = amp.stripAnsi(amp.renderStatusline(buildPlaygroundInput(base, Date.now()))).split('\n');
   assert.equal(lines.length, 2);
-  assert.match(lines[0], /^Opus 5\.5 · high │ C63/);
+  assert.match(lines[0], /^Opus 5\.6 · high │ C63/);
   assert.match(lines[1], /^H37 .* │ W88/);
 });
 
