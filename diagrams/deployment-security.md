@@ -97,6 +97,9 @@ Cache rules (separate entries, only `Cache-Control`): `/assets/*` is `public, ma
 immutable` (filenames carry a version, such as `wordmark.v1.svg` or `mono-400.v2.woff2`; a changed asset gets a new name), and `og.png`, `favicon.ico`,
 `icon.svg` and `apple-touch-icon.png` are `public, max-age=86400`.
 
+**Where to report.** `/.well-known/security.txt` (RFC 9116) lists the private reporting links for both
+repositories, the same ones as [`../SECURITY.md`](../SECURITY.md). It expires yearly and a test fails once it does.
+
 ## CSP directives
 
 | Directive | Value | Why |

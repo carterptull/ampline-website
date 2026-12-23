@@ -15,7 +15,9 @@ test('security.txt has the RFC 9116 fields, points at private reporting and has 
   assert.deepEqual(field('Contact'), ['ampline-website', 'ampline-claude'].map((r) => `https://github.com/carterptull/${r}/security/advisories/new`));
   assert.deepEqual(field('Canonical'), ['https://ampline.js.org/.well-known/security.txt']);
   assert.equal(field('Expires').length, 1);
-  assert.ok(Date.parse(field('Expires')[0]) > Date.now(), 'security.txt has expired: set a new date less than a year ahead');
+  const left = Date.parse(field('Expires')[0]) - Date.now();
+  assert.ok(left > 0, 'security.txt has expired: set a new date less than a year ahead');
+  assert.ok(left < 366 * 86400e3, 'security.txt Expires is more than a year ahead');
 });
 
 test('sitemap.xml lists exactly the home page', () => {
