@@ -1,0 +1,9 @@
+# ampline by Paymon Software.
+# Please report vulnerabilities privately through a Contact link, not in a public issue.
+# The first link is for this website, the second for the ampline-claude statusline.
+Contact: https://github.com/carterptull/ampline-website/security/advisories/new
+Contact: https://github.com/carterptull/ampline-claude/security/advisories/new
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://ampline.js.org/.well-known/security.txt
+Policy: https://github.com/carterptull/ampline-website/blob/main/SECURITY.md

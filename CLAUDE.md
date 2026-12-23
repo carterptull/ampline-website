@@ -97,6 +97,7 @@ ampline-website/
 │   ├── 404.html
 │   ├── og-card.html             1200x630 social-card render target (noindex, Disallowed in robots.txt); site/og.png is its screenshot
 │   ├── robots.txt  sitemap.xml  site.webmanifest
+│   ├── .well-known/security.txt private reporting contacts (RFC 9116); renew `Expires` yearly, a test fails once it passes
 │   ├── favicon.ico  icon.svg  apple-touch-icon.png  og.png
 │   ├── assets/  wordmark.v1.svg  fonts/mono-400.v2.woff2  fonts/mono-700.v2.woff2  fonts/OFL.txt
 │   ├── css/  tokens.css  site.css  og-card.css
@@ -129,7 +130,7 @@ ampline-website/
     ├── tour.test.mjs            tour cards, stable ids, overflow flags (watchOverflow/watchScrollable)
     ├── payloads.test.mjs
     ├── html-contract.test.mjs   CSP-safety + required meta/disclaimer in site/*.html (og-card.html: CSP-safety only)
-    ├── seo-files.test.mjs       robots/sitemap/manifest/icon.svg contents, og/icon PNG dimensions
+    ├── seo-files.test.mjs       robots/sitemap/security.txt/manifest/icon.svg contents, og/icon PNG dimensions
     ├── playground-state.test.mjs  playground pure pipeline: config, presets, purity, JSON
     ├── playground-mount.test.mjs  mountPlayground wiring on a fake DOM: presets, NO_COLOR, narrow mode, copy
     ├── install-demo.test.mjs    install demo script, reduced motion, Replay, hidden-tab pause (fake DOM)
