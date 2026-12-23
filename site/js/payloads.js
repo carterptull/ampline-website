@@ -4,8 +4,8 @@ export const FAMILIES = ['haiku', 'sonnet', 'opus', 'fable'];
 export const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
 export const MODEL_NAMES = {
   haiku: { id: 'claude-haiku-5-5', name: 'Haiku 5.5' },
-  sonnet: { id: 'claude-sonnet-5-5', name: 'Sonnet 5.5' },
-  opus: { id: 'claude-opus-5-5', name: 'Opus 5.5' },
+  sonnet: { id: 'claude-sonnet-5-6', name: 'Sonnet 5.6' },
+  opus: { id: 'claude-opus-5-6', name: 'Opus 5.6' },
   fable: { id: 'claude-fable-5-2', name: 'Fable 5.2' },
 };
 
@@ -69,8 +69,8 @@ export function subagentPayload({ columns = 100 } = {}) {
     columns,
     tasks: [
       { id: 'agent-1', status: 'running', label: 'Explore the cache layer', model: 'claude-haiku-5-5', tokenCount: 8421 },
-      { id: 'agent-2', status: 'running', label: 'Review the diff', model: 'claude-sonnet-5-5', tokenCount: 120400 },
-      { id: 'agent-3', status: 'queued', label: 'Write tests', model: 'claude-opus-5-5' }, // not started yet: no tokens
+      { id: 'agent-2', status: 'running', label: 'Review the diff', model: 'claude-sonnet-5-6', tokenCount: 120400 },
+      { id: 'agent-3', status: 'queued', label: 'Write tests', model: 'claude-opus-5-6' }, // not started yet: no tokens
     ],
   };
 }
